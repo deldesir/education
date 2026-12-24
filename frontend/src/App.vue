@@ -1,5 +1,8 @@
 <template>
-  <div>
+  <ApplyLayout v-if="route.meta.layout === 'apply'">
+    <router-view />
+  </ApplyLayout>
+  <div v-else>
     <div class="flex h-screen w-screen">
       <div class="h-full border-r bg-gray-50">
         <Sidebar />
@@ -10,12 +13,15 @@
       </div>
     </div>
   </div>
-  <Toasts />
+  <ToastProvider />
 </template>
 
 <script setup>
 import Sidebar from '@/components/Sidebar.vue'
 import Navbar from '@/components/Navbar.vue'
-import { RouterView } from 'vue-router'
-import { Toasts } from 'frappe-ui'
+import ApplyLayout from '@/components/apply/ApplyLayout.vue'
+import { RouterView, useRoute } from 'vue-router'
+import { ToastProvider } from 'frappe-ui'
+
+const route = useRoute()
 </script>
